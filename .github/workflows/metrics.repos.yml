@@ -27,10 +27,12 @@ jobs:
           plugin_repositories: yes
           plugin_repositories_featured: TopRealm/YsArchives-Gadgets, TopRealm/akari-bot, FBFanServer/ysy-fanserver-helppage, ZoruaFox/sponsorkit
           plugin_repositories_affiliations: owner, collaborator, organization_member
-          # 为他人项目做的实质贡献。organization 比 all 便宜很多，别开 plugin_notable_indepth
+          # 为他人项目做的实质贡献。organization 比 all 便宜很多，别开 plugin_notable_indepth。
+          # 注意 notable 会把组织头像按原始尺寸内联成 base64（实测单个 16x16 的 logo
+          # 就有 127KB/163KB），所以这里只保留 commit 与 pull_request 这两个更有说服力的信号。
           plugin_notable: yes
           plugin_notable_from: organization
-          plugin_notable_types: commit, pull_request, issue
+          plugin_notable_types: commit, pull_request
           # 技术栈标签墙（由你 star 记录的仓库 topic 聚合，免维护）
           plugin_topics: yes
           plugin_topics_mode: icons
