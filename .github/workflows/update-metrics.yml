@@ -62,7 +62,7 @@ jobs:
   # metrics 不会把插件错误当成失败，所以统一在最后检查提交到 main 的卡片。
   verify:
     name: Verify cards
-    needs: [basic, languages, ysdag, steam]
+    needs: [basic, repos, languages, ysdag, steam]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
