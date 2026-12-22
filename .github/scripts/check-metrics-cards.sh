@@ -10,7 +10,7 @@ set -uo pipefail
 
 # 卡片超过该天数没有更新即视为异常（正常调度周期为 7 天）
 MAX_AGE_DAYS="${MAX_AGE_DAYS:-8}"
-SVGS=(github-basic.svg github-languages.svg github-ysdag.svg github-steam.svg)
+SVGS=(github-basic.svg github-repos.svg github-languages.svg github-ysdag.svg github-steam.svg)
 api="https://api.github.com/repos/${GITHUB_REPOSITORY}"
 now=$(date -u +%s)
 failed=0

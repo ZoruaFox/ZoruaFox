@@ -24,3 +24,9 @@ jobs:
           plugin_steam: yes
           plugin_steam_user: "76561199157941950"
           plugin_steam_token: ${{ secrets.STEAM_TOKEN }}
+          # 只列常玩的游戏，控制卡片高度
+          plugin_steam_games_limit: 6
+          plugin_steam_recent_games_limit: 3
+          plugin_steam_achievements_limit: 2
+          plugin_steam_playtime_threshold: 2
+          plugins_errors_fatal: yes

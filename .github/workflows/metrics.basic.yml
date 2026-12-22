@@ -26,8 +26,12 @@ jobs:
           base: header, activity, community, repositories, metadata
           base_indepth: yes
           plugin_achievements: yes
-          # lines 的统计只在 base.repositories 区块里显示，所以必须放在这张
-          # 拥有完整 base 的卡片；languages 卡片 base 为空，之前等于白跑并崩溃。
+          # GitHub 个人主页侧栏本身就会显示 Achievements，这里压成 compact
+          # 并限制数量，避免 basic 卡片高度超过一屏（原 detailed 版约 1500px）
+          plugin_achievements_display: compact
+          plugin_achievements_limit: 6
+          # lines 的合计数字只在 base.repositories 区块显示，所以必须放在
+          # base 完整的这张卡片；languages 卡片 base 为空，之前等于白跑并崩溃。
           plugin_lines: yes
           plugin_lines_history_limit: 1
           plugin_lines_repositories_limit: 4
@@ -35,3 +39,6 @@ jobs:
           plugin_followup: yes
           plugin_followup_archived: yes
           plugin_followup_sections: repositories
+          # 插件出错就不产出、不提交：宁可保留上一版可用卡片，
+          # 也不要把 "Unexpected error" 占位画进 README
+          plugins_errors_fatal: yes

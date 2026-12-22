@@ -31,9 +31,16 @@ jobs:
     uses: ./.github/workflows/metrics.basic.yml
     secrets: inherit
 
+  repos:
+    name: Featured repositories
+    needs: basic
+    if: always()
+    uses: ./.github/workflows/metrics.repos.yml
+    secrets: inherit
+
   languages:
     name: Languages and habits
-    needs: basic
+    needs: repos
     if: always()
     uses: ./.github/workflows/metrics.languages.yml
     secrets: inherit

@@ -1,0 +1,46 @@
+name: metrics / repositories card
+
+on:
+  workflow_call:
+  # 允许单独重跑某一张卡片
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    name: Render github-repos.svg
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # 作品与贡献足迹单独成卡，避免把 basic 卡片撑到 1500px 以上。
+      # 注意 metrics 的 SVG 在 <img> 中不可点击，需要跳转请使用 README 里的文字链接。
+      - name: repositories
+        uses: gh-metrics/metrics@0252603d89e89b96f0413c3cb6b0649b64387ba9
+        with:
+          filename: github-repos.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          config_timezone: Asia/Shanghai
+          base: ""
+          # 精选仓库：pinned 与 featured 会重复（这几项本来就置顶了），所以只列 featured
+          plugin_repositories: yes
+          plugin_repositories_featured: TopRealm/YsArchives-Gadgets, TopRealm/akari-bot, FBFanServer/ysy-fanserver-helppage, ZoruaFox/sponsorkit
+          plugin_repositories_affiliations: owner, collaborator, organization_member
+          # 为他人项目做的实质贡献。organization 比 all 便宜很多，别开 plugin_notable_indepth
+          plugin_notable: yes
+          plugin_notable_from: organization
+          plugin_notable_types: commit, pull_request, issue
+          # 技术栈标签墙（由你 star 记录的仓库 topic 聚合，免维护）
+          plugin_topics: yes
+          plugin_topics_mode: icons
+          plugin_topics_sort: stars
+          plugin_topics_limit: 10
+          plugin_stars: yes
+          plugin_stars_limit: 3
+          # LeetCode 刷题：不需要 token，只要仓库变量 LEETCODE_USER
+          plugin_leetcode: ${{ vars.LEETCODE_USER != '' && 'yes' || 'no' }}
+          plugin_leetcode_user: ${{ vars.LEETCODE_USER }}
+          plugin_leetcode_sections: solved, skills
+          plugin_leetcode_limit_skills: 8
+          plugins_errors_fatal: yes

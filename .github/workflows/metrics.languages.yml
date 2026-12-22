@@ -38,5 +38,18 @@ jobs:
           plugin_languages_sections: most-used
           plugin_languages_threshold: 0%
           plugin_fortune: yes
-          plugin_rss: yes
-          plugin_rss_source: https://youshou.wiki/api.php?hidebots=1&urlversion=1&days=30&limit=50&action=feedrecentchanges&feedformat=atom&homo=114514
+          # WakaTime 编码时长：只在配好 secret 后自动启用（${{ ... }} 求值为 no 时该插件跳过）
+          plugin_wakatime: ${{ secrets.WAKATIME_TOKEN != '' && 'yes' || 'no' }}
+          plugin_wakatime_token: ${{ secrets.WAKATIME_TOKEN }}
+          plugin_wakatime_days: 7
+          plugin_wakatime_sections: time, projects, languages
+          plugin_wakatime_limit: 4
+          # 只统计公开仓库，避免课堂/私有项目名被印在公开卡片上
+          plugin_wakatime_repositories_visibility: public
+          plugin_habits: yes
+          plugin_habits_from: 200
+          plugin_habits_days: 14
+          plugin_habits_facts: yes
+          # charts 需要额外克隆仓库、明显更慢，先只开 facts
+          plugin_habits_charts: no
+          plugins_errors_fatal: yes
