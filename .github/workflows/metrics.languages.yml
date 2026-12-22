@@ -44,9 +44,3 @@ jobs:
           plugin_lines_history_limit: 1
           plugin_lines_repositories_limit: 4
           plugin_lines_sections: base
-
-      - name: Verify rendered card
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          SVG: github-languages.svg
-        run: bash .github/scripts/check-metrics-card.sh "$SVG"

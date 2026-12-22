@@ -29,9 +29,3 @@ jobs:
           plugin_followup: yes
           plugin_followup_archived: yes
           plugin_followup_sections: repositories
-
-      - name: Verify rendered card
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          SVG: github-basic.svg
-        run: bash .github/scripts/check-metrics-card.sh "$SVG"

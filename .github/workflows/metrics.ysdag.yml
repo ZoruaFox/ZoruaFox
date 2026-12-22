@@ -31,9 +31,3 @@ jobs:
           plugin_people_limit: 24
           plugin_people_size: 28
           plugin_people_types: followers, following
-
-      - name: Verify rendered card
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          SVG: github-ysdag.svg
-        run: bash .github/scripts/check-metrics-card.sh "$SVG"

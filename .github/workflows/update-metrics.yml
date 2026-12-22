@@ -51,3 +51,25 @@ jobs:
     if: always()
     uses: ./.github/workflows/metrics.steam.yml
     secrets: inherit
+
+  # metrics 不会把插件错误当成失败，所以统一在最后检查提交到 main 的卡片。
+  verify:
+    name: Verify cards
+    needs: [basic, languages, ysdag, steam]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout main
+        # actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Check rendered cards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/check-metrics-cards.sh
