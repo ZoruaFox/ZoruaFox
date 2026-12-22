@@ -26,7 +26,7 @@ for svg in "${SVGS[@]}"; do
   messages=$(grep -oE '(Unexpected error|API error: [0-9]+[^<]*|Lighthouse returned error: [A-Z_]+)' <<<"$content" | sort -u | paste -sd '; ' - || true)
   # 用 API 取该文件最后一次提交时间：浅克隆里 git log 只能看到一个提交
   last=$(curl -fsS ${GITHUB_TOKEN:+-H "Authorization: Bearer ${GITHUB_TOKEN}"} \
-    "${api}/commits?path=${svg}&per_page=1" \
+    "${api}/commits?path=${svg}&sha=${CARDS_REF:-main}&per_page=1" \
     | grep -oE '"date" *: *"[^"]+"' | head -1 | sed -E 's/.*"([^"]+)"$/\1/' || true)
   age_days=""
   if [ -n "$last" ]; then

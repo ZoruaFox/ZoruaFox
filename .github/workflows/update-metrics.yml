@@ -69,14 +69,15 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Checkout main
+      - name: Checkout output
         # actions/checkout@v5
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: main
+          ref: output
           fetch-depth: 1
 
       - name: Check rendered cards
         env:
           GH_TOKEN: ${{ github.token }}
+          CARDS_REF: output
         run: bash .github/scripts/check-metrics-cards.sh

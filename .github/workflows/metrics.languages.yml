@@ -20,6 +20,8 @@ jobs:
         with:
           filename: github-languages.svg
           token: ${{ secrets.METRICS_TOKEN }}
+          # 产物提交到 output 分支（已开 Pages）
+          committer_branch: output
           config_timezone: Asia/Shanghai
           base: ""
           plugin_introduction: yes

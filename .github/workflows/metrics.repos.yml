@@ -21,6 +21,8 @@ jobs:
         with:
           filename: github-repos.svg
           token: ${{ secrets.METRICS_TOKEN }}
+          # 产物提交到 output 分支（已开 Pages）
+          committer_branch: output
           config_timezone: Asia/Shanghai
           base: ""
           # 精选仓库：pinned 与 featured 会重复（这几项本来就置顶了），所以只列 featured

@@ -44,6 +44,9 @@ jobs:
         with:
           target_branch: output
           build_dir: dist
+          # 关键：默认 false 会 force-push，把 output 分支替换成只有 dist 的内容，
+          # 从而删掉 metrics 提交到同一分支的五张卡片。增量提交才不会误删。
+          keep_history: true
           commit_message: "Update contribution grid snake [skip ci]"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

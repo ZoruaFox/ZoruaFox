@@ -22,6 +22,8 @@ jobs:
         with:
           filename: github-basic.svg
           token: ${{ secrets.METRICS_TOKEN }}
+          # 产物提交到 output 分支（已开 Pages），main 不再被每周 SVG 提交污染
+          committer_branch: output
           config_timezone: Asia/Shanghai
           base: header, activity, community, repositories, metadata
           base_indepth: yes
