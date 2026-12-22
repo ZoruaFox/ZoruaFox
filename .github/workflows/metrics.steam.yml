@@ -24,9 +24,11 @@ jobs:
           plugin_steam: yes
           plugin_steam_user: "76561199157941950"
           plugin_steam_token: ${{ secrets.STEAM_TOKEN }}
-          # 只列常玩的游戏，控制卡片高度
-          plugin_steam_games_limit: 6
-          plugin_steam_recent_games_limit: 3
-          plugin_steam_achievements_limit: 2
-          plugin_steam_playtime_threshold: 2
+          # 每条 most-played 记录会内嵌一张游戏头图，条目一多卡片高度就失控
+          # （实测阈值太低时涨到 480x1707）。这里只保留真正投入过时间的游戏。
+          plugin_steam_sections: player, most-played
+          plugin_steam_games_limit: 3
+          plugin_steam_recent_games_limit: 0
+          plugin_steam_achievements_limit: 1
+          plugin_steam_playtime_threshold: 40
           plugins_errors_fatal: yes
