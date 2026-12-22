@@ -1,0 +1,53 @@
+name: update metrics info
+
+# 由四个卡片工作流串行调用，每个只生成一张 SVG。
+# 拆成独立工作流有两个好处：单个卡片损坏不影响其它卡片，且可以各自单独重跑。
+# 注意 metrics 通过 Contents API 按文件提交，因此即使并行也不会互相覆盖，
+# 但串行可以让四次提交彻底避开分支竞争。
+on:
+  schedule:
+    # 每周一 00:00 UTC+8
+    - cron: "0 16 * * 0"
+  push:
+    branches:
+      - main
+    paths-ignore:
+      # metrics 自身提交产物时不要再次触发光污染历史
+      - "**.svg"
+  workflow_dispatch:
+
+concurrency:
+  group: metrics
+  cancel-in-progress: false
+
+permissions:
+  # 被调用的卡片工作流需要 contents: write 提交 SVG；
+  # 复用工作流的权限必须是调用方权限的子集，因此调用方也要授予 write。
+  contents: write
+
+jobs:
+  basic:
+    name: Profile header and activity
+    uses: ./.github/workflows/metrics.basic.yml
+    secrets: inherit
+
+  languages:
+    name: Languages and habits
+    needs: basic
+    if: always()
+    uses: ./.github/workflows/metrics.languages.yml
+    secrets: inherit
+
+  ysdag:
+    name: 有兽档案馆 pagespeed
+    needs: languages
+    if: always()
+    uses: ./.github/workflows/metrics.ysdag.yml
+    secrets: inherit
+
+  steam:
+    name: Steam
+    needs: ysdag
+    if: always()
+    uses: ./.github/workflows/metrics.steam.yml
+    secrets: inherit

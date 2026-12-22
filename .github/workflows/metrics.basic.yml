@@ -1,0 +1,37 @@
+name: metrics / basic card
+
+on:
+  workflow_call:
+  # 允许单独重跑某一张卡片
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    name: Render github-basic.svg
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # gh-metrics/metrics 是 lowlighter/metrics 的维护分支：后者自 2023-09 起未再发版，
+      # plugin_achievements 仍在查询 GitHub 已下线的 Projects (classic) 接口。
+      # SHA 对应 gh-metrics/metrics@master (v3.35.0-beta)，升级时请一并更新此处。
+      - name: basic
+        uses: gh-metrics/metrics@0252603d89e89b96f0413c3cb6b0649b64387ba9
+        with:
+          filename: github-basic.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          config_timezone: Asia/Shanghai
+          base: header, activity, community, repositories, metadata
+          base_indepth: yes
+          plugin_achievements: yes
+          plugin_followup: yes
+          plugin_followup_archived: yes
+          plugin_followup_sections: repositories
+
+      - name: Verify rendered card
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SVG: github-basic.svg
+        run: bash .github/scripts/check-metrics-card.sh "$SVG"

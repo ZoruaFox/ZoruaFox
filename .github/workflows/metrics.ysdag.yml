@@ -1,0 +1,39 @@
+name: metrics / 有兽档案馆 card
+
+on:
+  workflow_call:
+  # 允许单独重跑某一张卡片
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    name: Render github-ysdag.svg
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: yslib
+        uses: gh-metrics/metrics@0252603d89e89b96f0413c3cb6b0649b64387ba9
+        with:
+          filename: github-ysdag.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          config_timezone: Asia/Shanghai
+          base: ""
+          plugin_pagespeed: yes
+          plugin_pagespeed_detailed: yes
+          plugin_pagespeed_url: https://youshou.wiki/wiki/%E6%9C%89%E5%85%BD%E6%A1%A3%E6%A1%88%E9%A6%86:%E9%A6%96%E9%A1%B5
+          # PAGESPEED_TOKEN 必须是仍然有效的 Google Cloud API key。
+          # key 失效时留空即可降级为无配额调用（低频场景下通常够用）。
+          plugin_pagespeed_token: ${{ secrets.PAGESPEED_TOKEN }}
+          plugin_people: yes
+          plugin_people_limit: 24
+          plugin_people_size: 28
+          plugin_people_types: followers, following
+
+      - name: Verify rendered card
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SVG: github-ysdag.svg
+        run: bash .github/scripts/check-metrics-card.sh "$SVG"

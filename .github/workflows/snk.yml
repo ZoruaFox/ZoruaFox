@@ -1,37 +1,49 @@
 name: generate animation
 
 on:
-  # run automatically every 24 hours
+  # 每 24 小时刷新一次贡献图动画
   schedule:
-    - cron: "0 0 * * 1" 
-  # allows to manually run the job at any time
+    - cron: "0 4 * * *"
   workflow_dispatch:
-  # run on every push on the master branch
+  # 只有改了源文件时才重新生成（产物提交信息带 [skip ci]，不会再触发）
   push:
     branches:
-    - master
+      - main
+    paths:
+      - .github/workflows/snk.yml
+
+# 只需要向 output 分支写入产物，不必再借用权限极大的 METRICS_TOKEN
+permissions:
+  contents: write
+
+concurrency:
+  group: snk
+  cancel-in-progress: true
 
 jobs:
   generate:
+    name: Generate snake animation
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # generates a snake game from a github user (<github_user_name>) contributions graph, output a svg animation at <svg_out_path>
-      - name: generate github-contribution-grid-snake.svg
-        uses: Platane/snk/svg-only@v3
+      - name: Generate github-contribution-grid-snake.svg
+        # Platane/snk/svg-only@v3.5.0，与原来使用的 @v3 指向同一提交
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
         with:
           github_user_name: ZoruaFox
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
         env:
-          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
-      # push the content of <build_dir> to a branch
-      # the content will be available at https://raw.githubusercontent.com/<github_user>/<repository>/<target_branch>/<file> , or as github page
-      - name: push github-contribution-grid-snake.svg to the output branch
-        uses: crazy-max/ghaction-github-pages@v5.0.0
+          # 只读取公开贡献数据，仓库自带的 GITHUB_TOKEN 足够
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish to output branch
+        # crazy-max/ghaction-github-pages@v5.1.0
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856
         with:
           target_branch: output
           build_dir: dist
+          commit_message: "Update contribution grid snake [skip ci]"
         env:
-          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
