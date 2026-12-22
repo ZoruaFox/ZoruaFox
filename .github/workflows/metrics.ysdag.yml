@@ -39,17 +39,4 @@ jobs:
           plugin_rss: yes
           plugin_rss_source: https://youshou.wiki/api.php?hidebots=1&urlversion=1&days=30&limit=50&action=feedrecentchanges&feedformat=atom&homo=114514
           plugin_rss_limit: 4
-          # AniList 追番/追漫：不需要额外 token，只要仓库变量 ANILIST_USER
-          plugin_anilist: ${{ vars.ANILIST_USER != '' && 'yes' || 'no' }}
-          plugin_anilist_user: ${{ vars.ANILIST_USER }}
-          plugin_anilist_medias: anime, manga
-          plugin_anilist_sections: favorites, reading
-          plugin_anilist_limit: 2
-          # Last.fm 收听记录：需要 LASTFM_KEY(secret) + LASTFM_USER(vars)
-          plugin_music: ${{ secrets.LASTFM_KEY != '' && 'yes' || 'no' }}
-          plugin_music_provider: lastfm
-          plugin_music_token: ${{ secrets.LASTFM_KEY }}
-          plugin_music_user: ${{ vars.LASTFM_USER }}
-          plugin_music_mode: recent
-          plugin_music_limit: 4
           plugins_errors_fatal: yes

@@ -42,9 +42,4 @@ jobs:
           plugin_topics_limit: 10
           plugin_stars: yes
           plugin_stars_limit: 3
-          # LeetCode 刷题：不需要 token，只要仓库变量 LEETCODE_USER
-          plugin_leetcode: ${{ vars.LEETCODE_USER != '' && 'yes' || 'no' }}
-          plugin_leetcode_user: ${{ vars.LEETCODE_USER }}
-          plugin_leetcode_sections: solved, skills
-          plugin_leetcode_limit_skills: 8
           plugins_errors_fatal: yes
