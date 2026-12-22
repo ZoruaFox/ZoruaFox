@@ -69,15 +69,20 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Checkout output
+      - name: Checkout scripts
+        # 脚本在 main 分支，卡片产物在 output 分支，所以这里只取仓库自身的文件，
+        # 卡片内容改走 Contents API（避免依赖 Pages 构建完成的时序）
         # actions/checkout@v5
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: output
+          sparse-checkout: |
+            .github/scripts
+            README.md
+          sparse-checkout-cone-mode: false
           fetch-depth: 1
 
       - name: Check rendered cards
         env:
-          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
           CARDS_REF: output
         run: bash .github/scripts/check-metrics-cards.sh

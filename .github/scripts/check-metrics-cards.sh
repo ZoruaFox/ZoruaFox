@@ -15,9 +15,16 @@ api="https://api.github.com/repos/${GITHUB_REPOSITORY}"
 now=$(date -u +%s)
 failed=0
 
+CARDS_REF="${CARDS_REF:-main}"
+
 for svg in "${SVGS[@]}"; do
-  if ! content="$(git show "HEAD:$svg" 2>/dev/null)"; then
-    echo "::error title=卡片缺失::仓库中找不到 ${svg}"
+  # 卡片产物在 CARDS_REF（默认 output）分支，脚本本身在 main，所以内容走 Contents API
+  content="$(curl -fsS ${GITHUB_TOKEN:+-H "Authorization: Bearer ${GITHUB_TOKEN}"} \
+    -H "Accept: application/vnd.github.raw+json" \
+    "${api}/contents/${svg}?ref=${CARDS_REF}")"
+
+  if [ -z "${content}" ]; then
+    echo "::error title=卡片缺失::${CARDS_REF} 分支上读不到 ${svg}"
     failed=1
     continue
   fi
