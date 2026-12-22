@@ -26,6 +26,11 @@ jobs:
           base: header, activity, community, repositories, metadata
           base_indepth: yes
           plugin_achievements: yes
+          # lines 统计需要 base 内容才会显示，所以放在这张卡片而不是 languages 卡片
+          plugin_lines: yes
+          plugin_lines_history_limit: 1
+          plugin_lines_repositories_limit: 4
+          plugin_lines_sections: base
           plugin_followup: yes
           plugin_followup_archived: yes
           plugin_followup_sections: repositories
