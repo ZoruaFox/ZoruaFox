@@ -1,9 +1,10 @@
 # <div align="center">保持热爱，奔赴山海</div>
 
 <div align="center">
-
-你好，我是 Zorua Fox。《有兽焉》粉丝百科「有兽档案馆」责任运营兼档案理事员，
-同时在 CAFUC（中国民航飞行学院）读飞行技术。代码习惯很杂，学艺不精，尚祈见谅。
+  你好，我是Zorua Fox</br>
+  目前负责国内漫画IP《有兽焉》粉丝百科全书“有兽档案馆”项目责任运营，兼档案理事员。</br>
+  代码习惯很杂，学艺不精，尚祈见谅。</br>
+</br>
 
 [![有兽档案馆](https://img.shields.io/badge/%E6%9C%89%E5%85%BD%E6%A1%A3%E6%A1%88%E9%A6%86-wiki-3b7?style=flat-square)](https://youshou.wiki/)
 [![个人站](https://img.shields.io/badge/zorua.top-blog-2ea44f?style=flat-square)](https://zorua.top/)
